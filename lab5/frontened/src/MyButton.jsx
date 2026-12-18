@@ -10,7 +10,7 @@ const MyButton = () => {
     <div>
       <p>click on the button</p>
       <h2>Button Clicked :(click)</h2>
-      <button onClick={(handleClick)}>click me</button>
+      <button onClick={(handleClick)}>clicks me</button>
     </div>
   );
 };
