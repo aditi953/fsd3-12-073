@@ -1,11 +1,7 @@
-import { useState } from "react";
-
-const Login = () => {
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
-
-  const handleLogin = (e) => {
-    e.preventDefault();
+const Login19 = () => {
+  const handleLogin = (formData) => {
+    const username = formData.get("uname");
+    const password = formData.get("upass");
     console.log(username, password);
   };
   return (
@@ -14,19 +10,15 @@ const Login = () => {
         <h2 className="mb-6 text-center text-2xl font-bold text-gray-800">
           Login19 Form
         </h2>
-        <form onSubmit={handleLogin} className="flex flex-col gap-4">
+        <form action={handleLogin} className="flex flex-col gap-4">
           <input
-            onChange={(e) => setUsername(e.target.value)}
-            value={username}
             type="text"
             name="uname"
             placeholder="Enter username"
             className="w-full rounded-lg border border-gray-300 px-4 py-2 text-gray-700 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50"
           />
           <input
-            onChange={(e) => setPassword(e.target.value)}
             type="password"
-            value={password}
             name="upass"
             placeholder="Enter password"
             className="w-full rounded-lg border border-gray-300 px-4 py-2 text-gray-700 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50"
@@ -35,7 +27,7 @@ const Login = () => {
             type="submit"
             className="mt-2 w-full rounded-lg bg-blue-600 py-2 font-semibold text-white transition duration-200 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
           >
-            Login19
+            Login
           </button>
         </form>
       </div>
